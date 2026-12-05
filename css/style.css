@@ -1256,3 +1256,28 @@ body:has(#c-service) .split{align-items:start}
   .nav-actions .btn-book{box-shadow:0 6px 18px rgba(22,163,74,.40),0 0 0 3px rgba(74,222,128,.28)!important}
 }
 @media (prefers-reduced-motion:reduce){.site-header::after{animation:none!important}}
+
+/* ===== V10 LAPTOP TOP MENU FIX (sirf laptop/desktop, mobile same rahega) =====
+   Netlify "Pretty URLs" links ko about.html -> /about bana deta hai, isliye pehle wale
+   a[href="about.html"] wale rang lagte hi nahi the aur text transparent reh kar gayab ho jata tha.
+   Ab rang link ke address se nahi, uski position (nth-child) se lagte hain + pakka solid text. */
+@media (min-width:1021px){
+  .nav-links>:nth-child(1){--m1:#0b5fff;--m2:#00c2ff}
+  .nav-links>:nth-child(2){--m1:#7c3aed;--m2:#ec4899}
+  .nav-links>:nth-child(3)>a{--m1:#f97316;--m2:#dc2626}
+  .nav-links>:nth-child(4){--m1:#059669;--m2:#14b8a6}
+  .nav-links>:nth-child(5){--m1:#d97706;--m2:#eab308}
+  .nav-links>:nth-child(6){--m1:#db2777;--m2:#6d28d9}
+  .nav-links>:nth-child(1),.nav-links>:nth-child(1)>a{color:#0b5fff!important;-webkit-text-fill-color:#0b5fff!important}
+  .nav-links>:nth-child(2),.nav-links>:nth-child(2)>a{color:#7c3aed!important;-webkit-text-fill-color:#7c3aed!important}
+  .nav-links>:nth-child(3)>a{color:#f97316!important;-webkit-text-fill-color:#f97316!important}
+  .nav-links>:nth-child(4),.nav-links>:nth-child(4)>a{color:#059669!important;-webkit-text-fill-color:#059669!important}
+  .nav-links>:nth-child(5),.nav-links>:nth-child(5)>a{color:#d97706!important;-webkit-text-fill-color:#d97706!important}
+  .nav-links>:nth-child(6),.nav-links>:nth-child(6)>a{color:#db2777!important;-webkit-text-fill-color:#db2777!important}
+  .nav-links>a,.nav-links>.has-sub>a{
+    background-image:none!important;
+    -webkit-background-clip:border-box!important;background-clip:border-box!important;
+    opacity:1!important;visibility:visible!important;animation:none!important;
+  }
+  .nav-links .sub a{-webkit-text-fill-color:initial!important;color:#2a3a52!important}
+}
